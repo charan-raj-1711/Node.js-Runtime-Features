@@ -28,16 +28,7 @@ function readWholeFile() {
   // TODO: if there is an error, log it and return.
   // TODO: log the size in bytes. A Buffer has a .length property (bytes).
   //       Example log: "readFile: loaded 524288 bytes into memory".
-   fs.readFile(INPUT, (err, data) => {
-    if (err) {
-      console.error('Error reading file:', err);
-      return;
-    }
-    // data is a Buffer; .length gives size in bytes
-    console.log(`readFile: loaded ${data.length} bytes into memory at once`);
-  });
 }
-
 
 // ── PART 2: stream the file and pipe it to a writable stream ────────────────
 function streamFile() {
@@ -46,16 +37,6 @@ function streamFile() {
   // TODO: pipe the readable into the writable: readable.pipe(writable).
   // TODO: listen for the writable's "finish" event and log a done message,
   //       e.g. "stream: finished copying via 64KB chunks (flat memory)".
-  const readStream = fs.createReadStream(INPUT);
-  const writeStream = fs.createWriteStream(OUTPUT);
-
-  // Flow data from source stream to destination stream
-  readStream.pipe(writeStream);
-
-  // Log message when writing completes
-  writeStream.on('finish', () => {
-    console.log('stream: finished copying via 64KB chunks (peak memory stays flat)');
-  });
 }
 
 // ── PART 3: explain the difference ──────────────────────────────────────────
@@ -65,9 +46,7 @@ function streamFile() {
 //       so peak memory stays flat regardless of file size.
 //
 // YOUR EXPLANATION:
-//Using fs.readFile loads the whole file into RAM at once, meaning memory usage scales directly with the file size and risks crashing the process on large files.
-//In contrast, streams transfer data in small, continuous chunks, allowing files of any size to be moved while keeping peak memory usage flat and minimal.
-
+//
 
 // Run both approaches.
 readWholeFile();
